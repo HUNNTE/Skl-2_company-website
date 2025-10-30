@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dcerly Company</title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            neutral: {
+              50: '#fafafa', 100: '#f5f5f5', 200: '#e5e5e5', 300: '#d4d4d4',
+              400: '#a3a3a3', 500: '#737373', 600: '#525252', 700: '#404040',
+              800: '#262626', 900: '#171717'
+            },
+            accent: { 500: '#6b46c1', 600: '#553c9a' }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out forwards',
+            'slide-up': 'slideUp 0.6s ease-out forwards',
+            'pulse-gentle': 'pulseGentle 2s ease-in-out infinite',
+            'float-subtle': 'floatSubtle 6s ease-in-out infinite',
+            'sparkle': 'sparkle 3s linear infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <style>
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background-color: #fafafa; 
+      color: #171717; 
+      line-height: 1.6; 
+      position: relative; 
+      overflow-x: hidden; 
+    }
+    body::before {
+      content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: radial-gradient(circle at 20% 80%, rgba(107,70,193,0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(107,70,193,0.03) 0%, transparent 50%);
+      pointer-events: none; z-index: -1;
+    }
+    @keyframes floatSubtle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes sparkle { 0%,100% { opacity: 0.05; transform: scale(1); } 50% { opacity: 0.2; transform: scale(1.5); } }
+    .decoration-float { position: absolute; opacity: 0.05; border: 1px solid #6b46c1; animation: floatSubtle 6s ease-in-out infinite; }
+    .decoration-float:nth-child(1) { top: 10%; left: 10%; width: 80px; height: 80px; border-radius: 50%; animation-delay: 0s; }
+    .decoration-float:nth-child(2) { top: 70%; right: 10%; width: 50px; height: 50px; animation-delay: 2s; }
+    .decoration-float:nth-child(3) { bottom: 20%; left: 20%; width: 60px; height: 60px; border-radius: 20%; animation-delay: 4s; }
+    .sparkle-particle { position: absolute; width: 3px; height: 3px; background: #6b46c1; border-radius: 50%; animation: sparkle 3s linear infinite; }
+    .wave-decoration { position: absolute; bottom: 0; left: 0; width: 100%; height: 40px; background: linear-gradient(to top, #fafafa, transparent); }
+    @keyframes wave { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .wave-decoration { animation: wave 2s ease-in-out infinite; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseGentle { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+    .animate-slide-up { animation: slideUp 0.6s ease-out forwards; }
+    .animate-pulse-gentle { animation: pulseGentle 2s ease-in-out infinite; }
+    .card-hover { transition: all 0.3s ease; border: 1px solid #e5e5e5; }
+    .card-hover:hover { box-shadow: 0 8px 25px rgba(107,70,193,0.1); transform: translateY(-4px); border-color: #6b46c1; }
+    .btn-minimal, .btn-accent { transition: all 0.3s ease; position: relative; overflow: hidden; padding: 12px 24px; font-weight: 500; border: 1px solid; }
+    .btn-minimal { background: transparent; color: #171717; border-color: #171717; }
+    .btn-minimal:hover { background: #171717; color: #fafafa; transform: translateY(-1px); }
+    .btn-accent { background: transparent; color: #6b46c1; border-color: #6b46c1; }
+    .btn-accent:hover { background: #6b46c1; color: #fafafa; transform: translateY(-1px); box-shadow: 0 4px 15px rgba(107,70,193,0.2); }
+    .btn-shine::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s; }
+    .btn-shine:hover::before { left: 100%; }
+    .divider { height: 1px; background: linear-gradient(to right, transparent, #6b46c1, transparent); margin: 3rem 0; position: relative; }
+    .divider::after { content: ''; position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; background: #fafafa; border: 1px solid #6b46c1; border-radius: 50%; animation: pulseGentle 2s ease-in-out infinite; }
+    .section-bg { background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%); position: relative; }
+    .section-bg::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236b46c1' fill-opacity='0.02'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; z-index: -1; }
+    button:focus, input:focus, textarea:focus { outline: 2px solid #6b46c1; outline-offset: 2px; }
+    .nav-link { position: relative; transition: color 0.3s ease; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #6b46c1; transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover { color: #6b46c1; }
+    .icon-container { transition: transform 0.3s ease; }
+    .icon-container:hover { transform: scale(1.1); }
+    .parallax-img { transition: transform 0.5s ease; }
+    @media (min-width: 768px) { .parallax-img { transform: perspective(1000px) rotateY(3deg); } }
+    /* Simple 3D cube for hero - lightweight */
+    #hero-3d { perspective: 800px; height: 150px; margin: 1.5rem 0; }
+    .hero-cube { position: relative; width: 150px; height: 150px; margin: 0 auto; transform-style: preserve-3d; transition: transform 0.3s ease; cursor: pointer; }
+    .hero-cube:hover { transform: rotateY(10deg) rotateX(5deg); }
+    .hero-cube div { position: absolute; width: 150px; height: 150px; opacity: 0.7; border: 1px solid #6b46c1; background: rgba(107,70,193,0.08); }
+    .hero-cube .front { transform: rotateY(0) translateZ(75px); }
+    .hero-cube .back { transform: rotateY(180deg) translateZ(75px); }
+    .hero-cube .right { transform: rotateY(90deg) translateZ(75px); }
+    .hero-cube .left { transform: rotateY(-90deg) translateZ(75px); }
+    .hero-cube .top { transform: rotateX(90deg) translateZ(75px); }
+    .hero-cube .bottom { transform: rotateX(-90deg) translateZ(75px); }
+  </style>
+</head>
+<body class="antialiased relative">
+  <!-- Quick decorations -->
+  <div class="decoration-float"></div><div class="decoration-float"></div><div class="decoration-float"></div>
+  <div class="sparkle-particle" style="top:20%;left:30%;animation-delay:0.5s"></div>
+  <div class="sparkle-particle" style="top:60%;right:40%;animation-delay:1.5s"></div>
+
+  <!-- Nav -->
+  <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <div class="text-xl font-semibold text-neutral-900 animate-pulse-gentle">Dcerly</div>
+        <div class="hidden md:flex space-x-8">
+          <a href="#hero" class="nav-link text-neutral-600">Home</a>
+          <a href="#services" class="nav-link text-neutral-600">Services</a>
+          <a href="#about" class="nav-link text-neutral-600">About</a>
+          <a href="#contact" class="nav-link text-neutral-600">Contact</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-neutral-600 icon-container">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden fixed inset-0 bg-white z-40 flex flex-col items-center justify-center space-y-8">
+    <a href="#hero" class="text-2xl text-neutral-600 hover:text-accent-500">Home</a>
+    <a href="#services" class="text-2xl text-neutral-600 hover:text-accent-500">Services</a>
+    <a href="#about" class="text-2xl text-neutral-600 hover:text-accent-500">About</a>
+    <a href="#contact" class="text-2xl text-neutral-600 hover:text-accent-500">Contact</a>
+    <button id="close-mobile" class="absolute top-4 right-4 text-neutral-600 icon-container">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    </button>
+  </div>
+
+  <!-- Hero -->
+  <section id="hero" class="min-h-screen flex items-center justify-center py-20 relative">
+    <div class="wave-decoration"></div>
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <div data-aos="fade-up">
+        <h1 class="text-4xl md:text-6xl font-bold text-neutral-900 mb-6">Run Your Business</h1>
+        <h1 class="text-4xl md:text-6xl font-bold text-accent-500 mb-4 animate-pulse-gentle">With Dcerly Company</h1>
+        <div id="hero-3d"><div class="hero-cube"><div class="front"></div><div class="back"></div><div class="right"></div><div class="left"></div><div class="top"></div><div class="bottom"></div></div></div>
+        <p class="text-lg text-neutral-600 mb-12 max-w-2xl mx-auto">We turn your startup dreams into reality with cutting-edge technology and innovative solutions.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#services" class="btn-accent btn-shine">Explore Services</a>
+          <a href="#" class="btn-minimal btn-shine">Watch Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-20 section-bg relative">
+    <div class="wave-decoration"></div>
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-16 animate-fade-in" data-aos="fade-up">
+        <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">Our Services</h2>
+        <p class="text-lg text-neutral-600 max-w-2xl mx-auto">We provide comprehensive solutions to launch and grow your business</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card-hover p-8 rounded-lg animate-slide-up" data-aos="fade-up" data-aos-delay="100">
+          <div class="text-3xl mb-4 animate-pulse-gentle icon-container">💻</div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">Tech Development</h3>
+          <p class="text-neutral-600">Custom software solutions tailored to your startup's unique needs.</p>
+        </div>
+        <div class="card-hover p-8 rounded-lg animate-slide-up" data-aos="fade-up" data-aos-delay="200">
+          <div class="text-3xl mb-4 animate-pulse-gentle icon-container">📈</div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">Growth Strategy</h3>
+          <p class="text-neutral-600">Data-driven strategies to scale your business efficiently.</p>
+        </div>
+        <div class="card-hover p-8 rounded-lg animate-slide-up" data-aos="fade-up" data-aos-delay="300">
+          <div class="text-3xl mb-4 animate-pulse-gentle icon-container">👥</div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">Team Building</h3>
+          <p class="text-neutral-600">Assemble the perfect team to execute your vision.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- About -->
+  <section id="about" class="py-20 relative">
+    <div class="wave-decoration"></div>
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
+      <div data-aos="fade-right">
+        <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 mb-6">About Dcerly Company</h2>
+        <p class="text-lg text-neutral-600 mb-6">Founded in 2023, Dcerly Company is a boutique bootstrap consultancy dedicated to helping startups find their footing in competitive markets.</p>
+        <p class="text-lg text-neutral-600 mb-8">Our team of experts combines technical prowess with business acumen to deliver solutions that drive real results.</p>
+        <div class="space-y-4">
+          <div class="flex items-center animate-pulse-gentle"><div class="w-2 h-2 bg-accent-500 rounded-full mr-3"></div><span class="font-medium">50+ Happy Clients</span></div>
+          <div class="flex items-center animate-pulse-gentle"><div class="w-2 h-2 bg-accent-500 rounded-full mr-3"></div><span class="font-medium">100+ Projects</span></div>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&h=500" alt="Our Office" class="rounded-lg w-full shadow-md parallax-img animate-scale-in" data-aos="zoom-in">
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CTA -->
+  <section class="py-20 text-center section-bg relative">
+    <div class="wave-decoration"></div>
+    <div class="max-w-4xl mx-auto px-4 animate-fade-in" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 mb-6">Ready to Launch Your Business?</h2>
+      <p class="text-lg text-neutral-600 mb-8">Let's discuss how we can help you achieve your startup goals.</p>
+      <a href="#contact" class="btn-accent btn-shine animate-pulse-gentle">Schedule Free Consultation</a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 relative">
+    <div class="wave-decoration"></div>
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-16">
+      <div data-aos="fade-right">
+        <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 mb-6">Get In Touch</h2>
+        <p class="text-lg text-neutral-600 mb-8">Have questions about our services or want to discuss your project? Reach out to us!</p>
+        <div class="space-y-4 text-neutral-600">
+          <div class="flex items-center icon-container"><div class="w-5 h-5 mr-3">📧</div><span>contactdcerly@roadmail.com</span></div>
+          <div class="flex items-center icon-container"><div class="w-5 h-5 mr-3">📞</div><span>+1 (555) 123-4567</span></div>
+          <div class="flex items-center icon-container"><div class="w-5 h-5 mr-3">📍</div><span>123 Startup Street, Tech Valley, CA 94025</span></div>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <form class="space-y-6">
+          <div><label class="block text-neutral-700 font-medium mb-2">Your Name</label><input type="text" class="w-full p-3 border border-neutral-300 rounded-lg focus:outline-none" placeholder="Enter your name"></div>
+          <div><label class="block text-neutral-700 font-medium mb-2">Email Address</label><input type="email" class="w-full p-3 border border-neutral-300 rounded-lg focus:outline-none" placeholder="Enter your email"></div>
+          <div><label class="block text-neutral-700 font-medium mb-2">Your Message</label><textarea rows="4" class="w-full p-3 border border-neutral-300 rounded-lg focus:outline-none" placeholder="Tell us about your project"></textarea></div>
+          <button type="submit" class="btn-accent btn-shine w-full">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 bg-neutral-900 text-neutral-300 relative">
+    <div class="wave-decoration" style="background:linear-gradient(to top,#171717,transparent)"></div>
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <div class="mb-8"><h3 class="text-xl font-semibold text-white mb-4">Dcerly Company</h3><p class="text-neutral-400">Premium solutions for ambitious startups and growing businesses.</p></div>
+      <div class="flex justify-center space-x-6 mb-8">
+        <a href="#" class="text-neutral-400 hover:text-accent-500 transition icon-container">Twitter</a>
+        <a href="#" class="text-neutral-400 hover:text-accent-500 transition icon-container">LinkedIn</a>
+        <a href="#" class="text-neutral-400 hover:text-accent-500 transition icon-container">GitHub</a>
+      </div>
+      <div class="border-t border-neutral-800 pt-8"><p class="text-sm text-neutral-500">&copy; 2023 Dcerly Company. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script>
+    // Quick mobile menu toggle
+    document.getElementById('mobile-menu-btn').onclick = () => document.getElementById('mobile-menu').classList.toggle('hidden');
+    document.getElementById('close-mobile').onclick = () => document.getElementById('mobile-menu').classList.add('hidden');
+    document.querySelectorAll('#mobile-menu a').forEach(a => a.onclick = () => document.getElementById('mobile-menu').classList.add('hidden'));
+
+    AOS.init({ duration: 800, once: true, offset: 100 });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = e => { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' }); });
+
+
+
+    // Simple shine on buttons
+    document.querySelectorAll('.btn-shine').forEach(b => {
+      b.onmousemove = e => {
+        const rect = b.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const rotateX = (y - rect.height / 2) / 15, rotateY = (rect.width / 2 - x) / 15;
+        b.style.transform = `perspective(500px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      };
+      b.onmouseleave = () => b.style.transform = 'perspective(500px) rotateX(0) rotateY(0)';
+    });
+
+    // Cube tilt
+    document.querySelector('.hero-cube').onmousemove = e => {
+      const rect = e.target.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
+      const rotateX = (y - rect.height / 2) / 8, rotateY = (rect.width / 2 - x) / 8;
+      e.target.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    };
+    document.querySelector('.hero-cube').onmouseleave = () => document.querySelector('.hero-cube').style.transform = 'perspective(800px) rotateX(0) rotateY(0)';
+  </script>
+</body>
+</html>
